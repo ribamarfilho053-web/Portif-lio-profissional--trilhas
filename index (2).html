@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José de Ribamar | Portfólio Tático</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #060911;
+      background-image:
+        linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: #f8fafc;
+      line-height: 1.55;
+      padding-bottom: 56px;
+    }
+
+    /* Faixa superior estilo giroflex animada */
+    .faixa-giroflex {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #ef4444, #f59e0b, #2563eb);
+      background-size: 200% 100%;
+      animation: girarLuz 4s linear infinite;
+    }
+
+    @keyframes girarLuz {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.28);
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-size: 0.96rem;
+    }
+
+    .escudo-mini {
+      width: 40px;
+      height: 44px;
+      background: linear-gradient(145deg, #2563eb, #0f172a);
+      border: 2px solid #f59e0b;
+      clip-path: polygon(50% 0%, 100% 18%, 88% 78%, 50% 100%, 12% 78%, 0% 18%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    /* Hero / Painel Central */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(37, 99, 235, 0.30), transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(239, 68, 68, 0.20), transparent 52%),
+        #0b1220;
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      border-left: 5px solid #2563eb;
+      border-radius: 14px;
+      padding: 28px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .caveira-hero {
+      position: absolute;
+      right: 12px;
+      bottom: -20px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.13;
+      pointer-events: none;
+      filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.4));
+    }
+
+    .hero-info {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 320px;
+    }
+
+    .status-linha {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #86efac;
+      background-color: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ponto-vivo {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      animation: pulsar 1.6s infinite;
+    }
+
+    @keyframes pulsar {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .selo-trilhas {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #fbbf24;
+      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 60%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 520px;
+    }
+
+    .botoes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-azul {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-vermelho {
+      background-color: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+    }
+
+    /* Escudo JR Grande */
+    .emblema-area {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .escudo-grande {
+      width: 120px;
+      height: 136px;
+      background: linear-gradient(160deg, #1d4ed8 0%, #0f172a 58%, #991b1b 100%);
+      border: 3px solid #f59e0b;
+      clip-path: polygon(50% 0%, 100% 18%, 88% 78%, 50% 100%, 12% 78%, 0% 18%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.45);
+    }
+
+    .escudo-grande span {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .escudo-grande small {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: 1.4px;
+      margin-top: 5px;
+    }
+
+    /* Grid de Dados */
+    .grid-dados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .dado-card {
+      background-color: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-top: 3px solid #f59e0b;
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .dado-card:nth-child(2) { border-top-color: #3b82f6; }
+    .dado-card:nth-child(3) { border-top-color: #ef4444; }
+
+    .dado-card small {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .dado-card strong {
+      font-size: 0.96rem;
+      color: #ffffff;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      padding-left: 12px;
+      border-left: 4px solid #ef4444;
+      margin-bottom: 16px;
+    }
+
+    /* Habilidades */
+    .skills-box {
+      background-color: #0b1220;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 10px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill-topo {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .barra-fundo {
+      height: 8px;
+      background-color: #172033;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .barra-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+    }
+
+    .barra-fill.ouro {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .barra-fill.vermelho {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    /* Projetos */
+    .grid-projetos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card-projeto {
+      background-color: #0b1220;
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-projeto:hover {
+      transform: translateY(-3px);
+      border-color: #f59e0b;
+    }
+
+    .proj-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .card-projeto h3 {
+      font-size: 1.12rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card-projeto p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    .links a {
+      color: #60a5fa;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-right: 16px;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      color: #ef4444;
+      text-decoration: underline;
+    }
+
+    /* Contato */
+    .contato-card {
+      background-color: #0b1220;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .contato-card p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .contato-card a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contato-card a:hover {
+      color: #fbbf24;
+      text-decoration: underline;
+    }
+
+    .btn-copiar {
+      margin-top: 8px;
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 18px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="faixa-giroflex"></div>
+
+  <di class="container">
+    <header>
+      <a href="#inicio" class="marca">
+        <span class="escudo-mini">JR</span>
+        <span>José de Ribamar</span>
+      </a>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#habilidades">Skills</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <svg class="caveira-hero" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" fill="#e2e8f0" aria-hidden="true">
+          <path d="M100 10C48 10 20 46 20 92c0 28 12 49 28 62v22c0 8 6 14 14 14h10v16c0 4 3 8 8 8h40c5 0 8-4 8-8v-16h10c8 0 14-6 14-14v-22c16-13 28-34 28-62 0-46-28-82-80-82zm-32 108c-13 0-23-10-23-23s10-23 23-23 23 10 23 23-10 23-23 23zm32 24l-10-20h20l-10 20zm32-24c-13 0-23-10-23-23s10-23 23-23 23 10 23 23-10 23-23 23z"/>
+          <rect x="76" y="182" width="10" height="22" rx="3" fill="#0b1220"/>
+          <rect x="95" y="182" width="10" height="22" rx="3" fill="#0b1220"/>
+          <rect x="114" y="182" width="10" height="22" rx="3" fill="#0b1220"/>
+        </svg>
+
+        <div class="hero-info">
+          <div class="status-linha">
+            <span class="status-pill"><span class="ponto-vivo"></span> Online</span>
+            <span class="selo-trilhas">Front-end • Programa Trilhas</span>
+          </div>
+          <h1>José de Ribamar</h1>
+          <p class="hero-desc">
+            Desenvolvedor Front-end em formação com foco em disciplina, organização e código funcional. Transformando ideias em interfaces web diretas e responsivas.
+          </p>
+          <div class="botoes">
+            <a href="#projetos" class="btn btn-azul">Ver projetos</a>
+            <a href="#contato" class="btn btn-vermelho">Contato</a>
+          </div>
+        </div>
+
+        <div class="emblema-area">
+          <div class="escudo-grande">
+            <span>JR</span>
+            <small>DEV WEB</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-dados">
+        <div class="dado-card">
+          <small>Base Operacional</small>
+          <strong>São Luís — MA</strong>
+        </div>
+        <div class="dado-card">
+          <small>Formação</small>
+          <strong>Trilhas Inova • Gestão Pública</strong>
+        </div>
+        <div class="dado-card">
+          <small>Foco Atual</small>
+          <strong>HTML, CSS, JS &amp; GitHub</strong>
+        </div>
+      </div>
+
+      <section id="habilidades">
+    
+          </div>
+          <div>
+            
+          
+          </div>
+        </>
+      </section>
+
+      <section id="projetos">
+        <h2>Projetos</h2>
+        <div class="grid-projetos">
+          <div class="card-projeto">
+            <div>
+              <span class="proj-badge">No Ar • GitHub Pages</span>
+              <h3>Professor-Atlas</h3>
+              <p>Aplicação web desenvolvida para apoiar a organização de estudos e revisão de conteúdos.</p>
+              <div class="tags">HTML • CSS • JavaScript</div>
+            </div>
+            <div class="links">
+              <a href="https://ribamarfilho053-web.github.io/Professor-Atlas/" target="_blank" rel="noopener">Abrir projeto</a>
+              <a href="https://github.com/ribamarfilho053-web" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="card-projeto">
+            <div>
+              <span class="proj-badge">Programa Trilhas</span>
+              <h3>Projeto / Desafio 2</h3>
+                          <p>Projeto prático desenvolvido no Desafio 2 do Programa Trilhas, aplicando estrutura de layout, estilização e interatividade na web.</p>
+              <div class="tags">HTML • CSS • JavaScript</div>
+            </div>
+            <div class="links">
+              <a href="COLE_AQUI_O_LINK_DO_PROJETO" target="_blank" rel="noopener">Abrir projeto</a>
+              <a href="COLE_AQUI_O_LINK_DO_REPOSITORIO" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <h2>Contato</h2>
+        <div class="contato-card">
+          <p><strong>Nome:</strong> José de Ribamar</p>
+          <p><strong>E-mail:</strong> <a id="meu-email" href="mailto:ribamarfilho053@gmail.com">ribamarfilho053@gmail.com</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/ribamarfilho053-web" target="_blank" rel="noopener">github.com/ribamarfilho053-web</a></p>
+          <p><strong>LinkedIn:</strong> <a href="COLE_AQUI_SEU_LINKEDIN" target="_blank" rel="noopener">Adicionar link do LinkedIn</a></p>
+          <button type="button" class="btn-copiar" onclick="copiarEmail()">Copiar e-mail</button>
+          <span id="msg-copiado" style="margin-left: 10px; font-size: 0.8rem; color: #86efac;"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>José de Ribamar • 2026</p>
+    </footer>
+  </div>
+
+  <script>
+    function copiarEmail() {
+      const email = "ribamarfilho053@gmail.com";
+      const msg = document.getElementById("msg-copiado");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          msg.textContent = "E-mail copiado!";
+          setTimeout(function () { msg.textContent = ""; }, 2500);
+        });
+      } else {
+        msg.textContent = email;
+      }
+    }
+  </script>
+</body>
+</html>
